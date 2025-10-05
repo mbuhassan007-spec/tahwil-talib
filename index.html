@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج تحويل طالب لوكيل شؤون الطلاب</title>
+<style>
+body{background:linear-gradient(110deg,#e7f2fb 70%,#fef6e4 100%);font-family:'Cairo',Tajawal,Tahoma,sans-serif;}
+.card{max-width:1100px;margin:35px auto 14px;border-radius:18px;box-shadow:0 5px 30px #aacbe94e;background:#fff;padding:24px 26px;}
+.official-header{display:flex;align-items:center;margin-bottom:15px;gap:13px;}
+.official-header .header-block{flex:1;}
+.official-header img{width:63px;height:63px;object-fit:contain;border-radius:15px;background:#eef6fd;border:2.2px solid #44b1ee;}
+.official-header input{font-family:inherit;font-weight:900;text-align:center;border:none;background:transparent;outline:none;width:100%;font-size:1.13rem;}
+.official-header input.line1{font-size:1.22rem;color:#1d74a4;}
+.official-header input.line2{font-size:1.09rem;color:#997c14;}
+.official-header input.line3{font-size:1.04rem;color:#198c43;}
+.official-header input:focus{background:#eaf5fc;border-bottom:1.4px solid #43b5fc;}
+h2{text-align:center;font-size:1.20rem;font-weight:900;color:#085a96;letter-spacing:.6px;margin-bottom:20px;}
+.row-flex{display:flex;gap:30px;margin-bottom:14px;}
+.section-box{flex:1;background:#f8fbfd;border-radius:15px;box-shadow:0 1.5px 9px #b3e3ec37;padding:15px 17px;}
+.section-title{font-size:1.07rem;font-weight:900;color:#2382bc;margin-bottom:13px;text-align:center;background:#eaf5fc;border-radius:7px;padding:5px;}
+label{color:#2a6dad;display:block;font-weight:700;font-size:1rem;margin-bottom:7px;}
+input,select,textarea{border-radius:10px;border:1.2px solid #abd3f4;margin-bottom:13px;padding:7px 10px;background:#fff;font-size:0.98rem;width:100%;}
+textarea{min-height:45px;resize:vertical;}
+.flex-checks{display:flex;flex-wrap:wrap;gap:10px;}
+.flex-checks label{background:#f5fafd;padding:5px 12px;border-radius:8px;font-size:0.97rem;color:#306;font-weight:500;margin-left:0;}
+input[type=checkbox]{margin-left:9px;}
+.actions-box{display:flex;gap:8px;flex-wrap:wrap;}
+.act-label{font-size:0.95rem;font-weight:900;background:#eaf5fc;color:#267cc3;border-radius:7px;padding:3px 11px;margin-bottom:7px;white-space:nowrap;}
+.box-admin{background:#f9f6e1;padding:12px;border-radius:13px;box-shadow:0 1px 6px #b3dbfc44;flex:1;min-width:230px;margin-bottom:7px;}
+.box-admin.green{background:#e6faeb;}
+.footer{text-align:center;margin-top:10px;font-weight:700;color:#b98d1c;}
+.btns{display:flex;gap:16px;justify-content:center;margin:17px 0 0 0;}
+button{background:linear-gradient(90deg,#43b5fc,#19e68f);border:none;border-radius:10px;padding:12px 32px;color:#fff;font-weight:900;font-size:1.09rem;cursor:pointer;box-shadow:0 1px 8px #b3e3ec37;transition:opacity .2s;}
+button.printbtn{background:linear-gradient(90deg,#4dde89,#229c42);}
+button:hover{opacity:.84;}
+@media print{.btns, button {display:none!important;} .official-header input {border:none;background:transparent;}}
+@media (max-width:900px) {.row-flex{flex-direction:column;gap:10px;}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="official-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Saudi_arabia_ministry_of_education_logo.png" alt="شعار وزارة التعليم">
+    <div class="header-block">
+      <input class="line1" value="وزارة التعليم">
+      <input class="line2" value="إدارة التعليم بالمنطقة الشرقية">
+      <input class="line3" value="مدرسة متوسطة القادسية">
+    </div>
+  </div>
+  <h2>نموذج تحويل طالب لوكيل شؤون الطلاب</h2>
+  <form id="studentForm" onsubmit="event.preventDefault();">
+    <div class="row-flex">
+      <div class="section-box">
+        <div class="section-title">بيانات الطالب</div>
+        <label>اسم الطالب</label>
+        <input type="text" id="studentName" required>
+        <label>الصف</label>
+        <select id="grade" required>
+          <option value="">اختر الصف</option>
+          <option>الأول متوسط</option>
+          <option>الثاني متوسط</option>
+          <option>الثالث متوسط</option>
+        </select>
+        <label>الفصل</label>
+        <select id="classSection" required>
+          <option value="">اختر الفصل</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+        </select>
+        <label>المادة</label>
+        <input type="text" id="subject" required>
+      </div>
+      <div class="section-box">
+        <div class="section-title">سبب التحويل</div>
+        <div class="flex-checks">
+          <label><input type="checkbox" value="عدم أداء الواجب" class="reason">عدم أداء الواجب</label>
+          <label><input type="checkbox" value="مشاغبة" class="reason">مشاغبة</label>
+          <label><input type="checkbox" value="تأخر عن الحصة" class="reason">تأخر عن الحصة</label>
+          <label><input type="checkbox" value="ضعف دراسي" class="reason">ضعف دراسي</label>
+          <label><input type="checkbox" id="otherCheck" class="reason">أخرى</label>
+        </div>
+        <input style="display:none;margin-top:7px;" id="otherReason" type="text" placeholder="حدد السبب"/>
+        <label style="margin-top:11px;">إيضاح المشكلة</label>
+        <textarea id="problemDetails" required></textarea>
+      </div>
+      <div class="section-box">
+        <div class="section-title">إجراءات المعلم وبياناته</div>
+        <div class="actions-box">
+          <span class="act-label">استدعاء الطالب ومناقشته</span>
+          <span class="act-label">إبلاغ ولي الأمر أو الاتصال به</span>
+          <span class="act-label">تقديم الدعم داخل الصف</span>
+          <span class="act-label">تسجيل الملاحظات والتوثيق</span>
+          <span class="act-label">عمل خطة علاجية</span>
+          <span class="act-label">محاولة تحسين السلوك أو الأداء</span>
+          <span class="act-label">إشعار الموجه الطلابي إذا لزم الأمر</span>
+          <span class="act-label">التأكد من ضرورة التحويل</span>
+        </div>
+        <label style="margin-top:15px;">اسم المعلم</label>
+        <input type="text" id="teacherName" required>
+        <label>توقيع المعلم</label>
+        <input type="text" id="teacherSignature" required>
+        <label>تاريخ الإجراء</label>
+        <input type="date" id="dateTeacher" required>
+      </div>
+    </div>
+    <div class="row-flex">
+      <div class="box-admin">
+        <label style="font-weight:900;color:#997c14;">اسم الوكيل</label>
+        <input type="text" placeholder="اسم الوكيل">
+        <label>توقيع الوكيل</label>
+        <input type="text" placeholder="توقيع الوكيل">
+        <label>تاريخ الإجراء</label>
+        <input type="date">
+        <label>إجراءات/ملاحظات وكيل المدرسة:</label>
+        <textarea placeholder="يعبئها وكيل المدرسة"></textarea>
+      </div>
+      <div class="box-admin green">
+        <label style="font-weight:900;color:#198c43;">اسم الموجه الطلابي</label>
+        <input type="text" placeholder="اسم الموجه الطلابي">
+        <label>توقيع الموجه الطلابي</label>
+        <input type="text" placeholder="توقيع الموجه الطلابي">
+        <label>تاريخ الإجراء</label>
+        <input type="date">
+        <label>إجراءات/ملاحظات الموجه الطلابي:</label>
+        <textarea placeholder="يعبئها الموجه الطلابي"></textarea>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="printbtn" type="button" onclick="window.print()">طباعة</button>
+    </div>
+  </form>
+  <div class="footer">حقوق التصميم &copy; 2025 مصطفى بوحسن</div>
+</div>
+<script>
+const otherCheck = document.getElementById('otherCheck');
+const otherReason = document.getElementById('otherReason');
+otherCheck.addEventListener('change', ()=>{
+  otherReason.style.display = otherCheck.checked ? 'inline-block' : 'none';
+  if(!otherCheck.checked) otherReason.value='';
+});
+</script>
+</body>
+</html>
